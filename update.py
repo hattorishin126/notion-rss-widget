@@ -12,7 +12,7 @@ FEEDS = {
  'bbc': ('BBC NEWS JAPAN', 'https://feeds.bbci.co.uk/japanese/rss.xml'),
 }
 # Add a media key only after confirming permission for public image display.
-IMAGE_ALLOWED = set()
+IMAGE_ALLOWED = {"natgeo", "gizmodo", "gigazine", "nazology", "bbc"}
 CSS = '''*{box-sizing:border-box}body{margin:0;padding:4px;background:#191919;color:#eaeaea;font:14px/1.5 system-ui,sans-serif}h1{font-size:13px;letter-spacing:.7px;margin:0;padding:10px 12px;background:#252525;border-radius:8px 8px 0 0}a{color:inherit;text-decoration:none}.card{display:flex;flex-direction:column;background:#252525;border-radius:0 0 8px 8px;overflow:hidden}.card:hover{background:#303030}.copy{padding:12px;min-width:0}.headline{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;font-weight:600}small{display:block;margin-top:6px;color:#91a3b0;font-size:11px}img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover} '''
 def safe_url(url):
     return url if isinstance(url,str) and urlsplit(url).scheme in ('http','https') and urlsplit(url).netloc else ''
