@@ -16,7 +16,7 @@ FEEDS = {
 # Add a media key only after confirming permission for public image display.
 IMAGE_ALLOWED = {"natgeo", "gizmodo", "gigazine", "nazology", "bbc"}
 EXTRA_IMAGE_SOURCES = {"natgeo", "gigazine"}
-CSS = '''*{box-sizing:border-box}body{margin:0;padding:4px;background:#191919;color:#eaeaea;font:14px/1.5 system-ui,sans-serif}h1{font-size:13px;letter-spacing:.7px;margin:0;padding:10px 12px;background:#252525;border-radius:8px 8px 0 0}a{color:inherit;text-decoration:none}.card{display:flex;flex-direction:column;background:#252525;border-radius:0 0 8px 8px;overflow:hidden}.card:hover{background:#303030}.copy{padding:12px;min-width:0}.headline{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;font-weight:600}small{display:block;margin-top:6px;color:#91a3b0;font-size:11px}img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover} '''
+CSS = '''*{box-sizing:border-box}body{margin:0;padding:2px;background:#191919;color:#C5C8CC;font:14px/1.5 system-ui,sans-serif}h1{font-size:14px;line-height:20px;font-weight:600;letter-spacing:.5px;color:#A6ADB4;margin:0;padding:8px 10px;background:#252525;border-radius:8px 8px 0 0}a{color:inherit;text-decoration:none}.card{display:flex;flex-direction:column;background:#252525;border-radius:0 0 8px 8px;overflow:hidden}.card:hover{background:#303030}.copy{padding:10px;min-width:0}.headline{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;font-weight:600;line-height:20px;height:60px;color:#C5C8CC}small{display:block;margin-top:6px;color:#858D95;font-size:11px;line-height:16px;min-height:16px}img,.image-slot{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}.image-slot{background:#303030;overflow:hidden}.image-slot img{height:100%}'''
 def safe_url(url):
     return url if isinstance(url,str) and urlsplit(url).scheme in ('http','https') and urlsplit(url).netloc else ''
 class ImageParser(HTMLParser):
@@ -88,7 +88,7 @@ for key,(name,url) in FEEDS.items():
                     print(key, 'image:', bool(src))
                 except Exception as exc:
                     print(key, 'image unavailable:', type(exc).__name__)
-            cards.append(f'<a class="card" href="{escape(link,quote=True)}" target="_blank" rel="noopener noreferrer">{img}<div class="copy"><div class="headline">{title}</div><small>{stamp}</small></div></a>')
+            cards.append(f'<a class="card" href="{escape(link,quote=True)}" target="_blank" rel="noopener noreferrer"><div class="image-slot">{img}</div><div class="copy"><div class="headline">{title}</div><small>{stamp}</small></div></a>')
             break
     except Exception as exc:
         print(key, type(exc).__name__, str(exc))
