@@ -12,6 +12,7 @@ FEEDS = {
  'gigazine': ('GIGAZINE', 'https://gigazine.net/news/rss_2.0/'),
  'nazology': ('NAZOLOGY', 'https://nazology.kusuguru.co.jp/feed'),
  'bbc': ('BBC NEWS JAPAN', 'https://feeds.bbci.co.uk/japanese/rss.xml'),
+ 'gamebusiness': ('GAMEBUSINESS.JP', 'https://www.gamebusiness.jp/rss/index.rdf'),
 }
 # Add a media key only after confirming permission for public image display.
 IMAGE_ALLOWED = {"natgeo", "gizmodo", "gigazine", "nazology", "bbc"}
